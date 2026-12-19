@@ -117,7 +117,7 @@ enum FailureReason {
         ("Wrong PIN", #"(wrong|incorrect|invalid|bad).{0,10}pin|pin.{0,20}(wrong|incorrect|invalid|failed)|\b63C[0-9A-F]\b"#),
         ("Smart card not found", #"no (smart ?card|token)|(token|card|smart ?card).{0,20}(removed|not found|not present|missing|unavailable)|reader.{0,20}(removed|not found)"#),
         ("Certificate error", #"certificate|\bcert\b|x509|ssl|tls|trust|revoked|errSecCert|CSSMERR_TP|client.?auth|-98[0-9]{2}\b"#),
-        ("Cancelled by user", #"cancel|AuthorizationError Code=1001"#),
+        ("Canceled by user", #"cancel|AuthorizationError Code=1001"#),
         ("Timed out", #"time[d]? ?out"#),
         ("Not registered / not configured", #"not registered|no device configuration|no user configuration|registration|not configured"#),
         ("User not found", #"user.{0,30}not found"#),

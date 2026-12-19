@@ -27,21 +27,21 @@ struct CaptureSession {
     /// One chronological story: browsers opened, pages visited, sign-in results.
     var timeline: [(date: Date, kind: String, browser: String, text: String)] {
         var t: [(date: Date, kind: String, browser: String, text: String)] = []
-        t.append((start, "Capture", "", "Capture started — \(startEnv.label)"))
+        t.append((start, "Capture", "", "Capture started: \(startEnv.label)"))
         for a in activity { t.append((a.date, "Browser", a.browser, a.what)) }
         for s in sites {
             let v = s.visit
             t.append((v.date, v.isSignInPage ? "Sign-in page" : "Page", v.browser,
-                      "Visited \(v.host)" + (v.title.isEmpty ? "" : " — \(v.title)")))
+                      "Visited \(v.host)" + (v.title.isEmpty ? "" : " (\(v.title))")))
         }
         for a in attempts {
             var line = "Sign-in attempt \(a.id): \(a.result.rawValue.uppercased())"
-            if !a.reason.isEmpty { line += " — \(a.reason)" }
+            if !a.reason.isEmpty { line += ", \(a.reason)" }
             if !a.site.isEmpty { line += " at \(a.site)" }
             line += " (\(a.method))"
             t.append((a.start, "Result: \(a.result.rawValue)", a.browser, line))
         }
-        t.append((end, "Capture", "", "Capture stopped — \(endEnv.label)"))
+        t.append((end, "Capture", "", "Capture stopped: \(endEnv.label)"))
         return t.sorted { $0.date < $1.date }
     }
 
