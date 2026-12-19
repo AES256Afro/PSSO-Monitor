@@ -72,7 +72,7 @@ struct CaptureView: View {
             Text("Office domains").font(.caption).foregroundStyle(.secondary)
             TextField("nasa.gov, example.org", text: $store.officeDomains)
                 .textFieldStyle(.roundedBorder).frame(width: 190)
-                .help("A network whose DNS domain ends with one of these is labelled Office")
+                .help("A network whose DNS domain ends with one of these is labeled Office")
                 .disabled(store.isCapturing)
         }
         .padding(.horizontal, 10).padding(.bottom, 8)
@@ -126,7 +126,7 @@ struct CaptureView: View {
 
     private func eventsTable(_ attempt: Attempt?) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            Text(attempt.map { "Events in attempt \($0.id)" } ?? "All captured events — select an attempt to narrow down")
+            Text(attempt.map { "Events in attempt \($0.id)" } ?? "All captured events (select an attempt to narrow down)")
                 .font(.caption).foregroundStyle(.secondary)
                 .padding(.horizontal, 12).padding(.vertical, 4)
             Table(attempt?.events ?? store.captureEvents) {

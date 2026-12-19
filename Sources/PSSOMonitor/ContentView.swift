@@ -124,7 +124,7 @@ struct ContentView: View {
                         .font(.caption).foregroundStyle(.secondary)
                     if let b = e.browser {
                         Text(e.attribution == .inferred
-                             ? "Browser: \(b) (inferred — followed a \(b) SSO request within \(Int(MonitorStore.correlationWindow))s)"
+                             ? "Browser: \(b) (inferred: followed a \(b) SSO request within \(Int(MonitorStore.correlationWindow))s)"
                              : "Browser: \(b)")
                             .font(.caption)
                     }
@@ -153,7 +153,7 @@ struct ContentView: View {
             .disabled(store.isLoadingHistory)
             Menu {
                 ForEach(ReportFormat.allCases) { f in
-                    Button("\(f.rawValue) — \(rows.count) shown events") {
+                    Button("\(f.rawValue) (\(rows.count) shown events)") {
                         if let msg = ReportExporter.export(events: rows, ssoState: store.ssoState, format: f) {
                             store.status = msg
                         }

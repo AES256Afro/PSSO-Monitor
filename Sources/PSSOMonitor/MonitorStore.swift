@@ -63,7 +63,7 @@ final class MonitorStore: ObservableObject {
     @Published private(set) var events: [LogEvent] = []
     @Published var isLive = false
     @Published var isLoadingHistory = false
-    @Published var status = "Idle — start live monitoring or load history."
+    @Published var status = "Idle. Start live monitoring or load history."
     @Published var ssoState = ""
     @Published var showState = false
     @Published var searchText = ""
@@ -150,7 +150,7 @@ final class MonitorStore: ObservableObject {
 
     func startLive() {
         isLive = true
-        status = "Live — watching Platform SSO logs…"
+        status = "Live: watching Platform SSO logs…"
         live.run(arguments: ["stream", "--style", "ndjson", "--level", "debug", "--predicate", LogEngine.predicate],
                  onLines: { [weak self] in _ = self?.logInbox.add($0) },
                  onExit: { [weak self] code, err in
@@ -240,7 +240,7 @@ final class MonitorStore: ObservableObject {
                 self.ssoState = env.ssoState
                 self.captureStart = Date()
                 self.watcher.start()
-                self.captureStatus = "Capturing (\(env.label)) — reproduce the sign-in in your browser now."
+                self.captureStatus = "Capturing (\(env.label)). Reproduce the sign-in in your browser now."
                 self.capture.run(arguments: ["stream", "--style", "ndjson", "--level", "debug",
                                              "--predicate", LogEngine.capturePredicate],
                                  onLines: { [weak self] in _ = self?.captureInbox.add($0) { !($0.outcome == .info && Self.isNoise($0)) } },
@@ -264,11 +264,11 @@ final class MonitorStore: ObservableObject {
         flush()
         activity = watcher.events
         guard let start = captureStart, let end = captureEnd, startEnv != nil else {
-            captureStatus = "Capture cancelled before it started."
+            captureStatus = "Capture canceled before it started."
             return
         }
         isFinishing = true
-        captureStatus = "Finishing — reading PIV/VPN state and the sites each browser visited…"
+        captureStatus = "Finishing: reading PIV/VPN state and the sites each browser visited…"
         let domains = officeDomainList
         // Browsers write history a moment after a page loads; give them time before reading it.
         DispatchQueue.global().asyncAfter(deadline: .now() + 2) {
@@ -298,7 +298,7 @@ final class MonitorStore: ObservableObject {
         let e = err.trimmingCharacters(in: .whitespacesAndNewlines)
         if e.isEmpty { return "" }
         if e.lowercased().contains("admin") || e.lowercased().contains("permission") {
-            return "\(e) — reading the unified log requires an administrator account."
+            return "\(e) (reading the unified log requires an administrator account)"
         }
         return e
     }
